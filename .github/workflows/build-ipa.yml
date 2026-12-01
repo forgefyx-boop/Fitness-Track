@@ -1,0 +1,27 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build app
+        run: |
+          xcodebuild -project FitnessTrack.xcodeproj -scheme FitnessTrack -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/FitnessTrack.app Payload/
+          /usr/bin/zip -r FitnessTrack-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FitnessTrack-unsigned-IPA
+          path: FitnessTrack-unsigned.ipa
+          retention-days: 7
