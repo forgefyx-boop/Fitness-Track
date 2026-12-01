@@ -73,7 +73,7 @@ struct ContentView: View {
 
 struct LogExerciseView: View {
     @EnvironmentObject private var store: WorkoutStore
-    @Environment(\\.dismiss) private var dismiss
+    @Environment(\.dismiss) private var dismiss
     let exercise: Exercise
     @State private var weight = ""
     @State private var sets = "3"
