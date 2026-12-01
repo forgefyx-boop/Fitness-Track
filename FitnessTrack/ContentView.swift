@@ -47,7 +47,12 @@ struct ContentView: View {
             NavigationStack {
                 List {
                     if store.logs.isEmpty {
-                        ContentUnavailableView("No sessions yet", systemImage: "dumbbell", description: Text("Your saved workout entries will appear here."))
+                        VStack(alignment: .leading, spacing: 8) {
+                            Image(systemName: "dumbbell").font(.title2).foregroundStyle(accent)
+                            Text("No sessions yet").font(.headline)
+                            Text("Your saved workout entries will appear here.")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }.padding(.vertical, 12)
                     } else {
                         ForEach(store.logs) { log in
                             VStack(alignment: .leading, spacing: 6) {
@@ -68,7 +73,7 @@ struct ContentView: View {
 
 struct LogExerciseView: View {
     @EnvironmentObject private var store: WorkoutStore
-    @Environment(.dismiss) private var dismiss
+    @Environment(\\.dismiss) private var dismiss
     let exercise: Exercise
     @State private var weight = ""
     @State private var sets = "3"
