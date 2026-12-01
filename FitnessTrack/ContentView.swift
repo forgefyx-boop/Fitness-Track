@@ -73,7 +73,7 @@ struct ContentView: View {
 
 struct LogExerciseView: View {
     @EnvironmentObject private var store: WorkoutStore
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.presentationMode) private var presentationMode
     let exercise: Exercise
     @State private var weight = ""
     @State private var sets = "3"
@@ -102,7 +102,7 @@ struct LogExerciseView: View {
             .navigationTitle("Log workout")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { presentationMode.wrappedValue.dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save() }.disabled(Double(weight) == nil || Int(sets) == nil || Int(reps) == nil)
                 }
@@ -113,6 +113,6 @@ struct LogExerciseView: View {
     private func save() {
         guard let w = Double(weight), let s = Int(sets), let r = Int(reps), w >= 0, s > 0, r > 0 else { return }
         store.add(WorkoutLog(exercise: exercise.name, date: Date(), weightKG: w, sets: s, reps: r, form: form, notes: notes))
-        dismiss()
+        presentationMode.wrappedValue.dismiss()
     }
 }
